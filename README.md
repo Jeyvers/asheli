@@ -69,3 +69,7 @@ SELLER_SECRET=S... BUYER_SECRET=S... node web/scripts/smoke.mjs
 - **Security audit** of the contract.
 - **Bundle size.** The app is about 220 KB gzipped, mostly the Stellar SDK. Code-split it for buyers
   on mobile data.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Released under the [MIT License](LICENSE).
