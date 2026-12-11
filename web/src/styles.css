@@ -1,0 +1,282 @@
+:root {
+  --ink: #1d2b7a; /* adire indigo */
+  --deep: #121a52;
+  --paper: #f4f5fa;
+  --danfo: #f7c600; /* reserved for locked money and the main action */
+  --leaf: #17804a; /* money released */
+  --clay: #b9381f; /* frozen / destructive */
+  --text: #161a33;
+  --muted: #565b7b;
+  --line: #d6d9e8;
+  --display: "Unbounded Variable", "Arial Black", sans-serif;
+  --body: "Figtree Variable", system-ui, sans-serif;
+  --r-lg: 22px;
+  --r-md: 14px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.55 var(--body);
+  color: var(--text);
+  background-color: var(--deep);
+  /* Adire eleko-style resist pattern: only visible beside the column on wide screens. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23223190' stroke-width='3'%3E%3Ccircle cx='24' cy='24' r='14'/%3E%3Ccircle cx='24' cy='24' r='6'/%3E%3Cpath d='M56 10v28M64 10v28M72 10v28M80 10v28'/%3E%3Cpath d='M10 60h28M10 68h28M10 76h28M10 84h28'/%3E%3Ccircle cx='72' cy='72' r='14'/%3E%3Ccircle cx='72' cy='72' r='6'/%3E%3C/g%3E%3Cg fill='%23223190'%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3Ccircle cx='0' cy='48' r='3'/%3E%3Ccircle cx='48' cy='0' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.shell {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--paper);
+  padding: 0 20px 48px;
+}
+
+a { color: var(--ink); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--danfo); outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); border-radius: 6px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------- bar */
+
+.bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 0 14px;
+}
+.wordmark {
+  font: 800 1.45rem/1 var(--display);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.wallet-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.9rem; font-variant-numeric: tabular-nums;
+  padding: 6px 12px; border-radius: 999px; background: #e6e8f3;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); }
+.link-btn {
+  font: 600 0.95rem var(--body); color: var(--ink);
+  background: none; border: 0; padding: 8px 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.testnet {
+  margin: 0 -20px 8px; padding: 6px 20px;
+  font-size: 0.85rem; color: var(--deep); background: #e3e6f5;
+}
+
+/* ---------------------------------------------------------------- type */
+
+h1 {
+  font: 700 2.1rem/1.08 var(--display);
+  letter-spacing: -0.035em;
+  color: var(--deep);
+  margin: 20px 0 14px;
+  text-wrap: balance;
+}
+h2 {
+  font: 700 1.1rem/1.25 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--deep);
+  margin: 36px 0 12px;
+}
+.lede { color: var(--muted); margin: 0 0 24px; max-width: 34em; }
+.hint, .fine { font-size: 0.9rem; color: var(--muted); }
+.fine { margin-top: 28px; }
+small { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+
+/* -------------------------------------------------------------- the lock */
+
+.lock {
+  position: relative;
+  display: grid; gap: 4px;
+  margin: 0 0 22px;
+  padding: 30px 22px 22px;
+  border-radius: var(--r-lg);
+  background: var(--deep);
+  color: #fff;
+  overflow: hidden;
+}
+.lock__state { font-weight: 600; font-size: 0.95rem; color: #c7cdf2; }
+.lock__amount {
+  font: 800 clamp(2.4rem, 11vw, 3.1rem)/1.02 var(--display);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.lock__for { color: #c7cdf2; font-variant-numeric: tabular-nums; }
+.lock__holder { margin-top: 14px; font-size: 0.92rem; color: #e4e7fb; max-width: 30em; }
+
+/* Locked money wears the danfo band: yellow with two black stripes, like a Lagos bus. */
+.lock--locked::before, .lock--sample::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 14px;
+  background: linear-gradient(var(--danfo) 0 4px, #000 4px 6px, var(--danfo) 6px 8px, #000 8px 10px, var(--danfo) 10px);
+}
+.lock--locked .lock__amount, .lock--sample .lock__amount,
+.lock--locked .lock__state, .lock--sample .lock__state { color: var(--danfo); }
+
+.lock--open { background: var(--ink); }
+.lock--released { background: var(--leaf); }
+.lock--released .lock__state, .lock--released .lock__for { color: #d3f0df; }
+.lock--frozen {
+  background: repeating-linear-gradient(135deg, var(--clay) 0 18px, #a6311a 18px 36px);
+}
+.lock--frozen .lock__state, .lock--frozen .lock__for { color: #ffe1d8; }
+.lock--returned { background: #3b4270; }
+.lock--closed { background: #8a8ea8; }
+
+.lock--sample { margin: 6px 0 24px; transform: rotate(-1.2deg); }
+
+/* -------------------------------------------------------------- buttons */
+
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 54px; padding: 12px 18px;
+  font: 700 1.02rem/1.2 var(--body); text-align: center; text-decoration: none;
+  border-radius: var(--r-md); border: 2px solid var(--ink);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.btn--primary { background: var(--danfo); border-color: var(--danfo); color: var(--deep); }
+.btn--primary:hover { background: #ffd31f; }
+.btn--quiet { background: transparent; color: var(--ink); }
+.btn--quiet:hover { background: #e6e8f3; }
+.btn--armed, .btn--armed:hover { background: var(--clay); border-color: var(--clay); color: #fff; }
+.btn:disabled { opacity: 0.55; cursor: progress; }
+
+/* ---------------------------------------------------------------- home */
+
+.hero { padding-top: 4px; }
+.hero .hint { text-align: center; margin: 10px 0 0; }
+
+.steps ol { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 14px; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.steps li p { margin: 4px 0 0; }
+.steps li::before {
+  content: counter(step);
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  font: 700 0.95rem var(--display); color: var(--paper); background: var(--ink);
+}
+.fallbacks { margin-top: 24px; padding: 18px; border-radius: var(--r-md); background: #e8eaf5; }
+.fallbacks p { margin: 0 0 10px; }
+.fallbacks p:last-child { margin: 0; }
+
+.row { display: flex; gap: 10px; }
+.row input { flex: 1; }
+.row .btn { width: auto; flex: none; }
+
+.saved { list-style: none; margin: 0; padding: 0; }
+.saved a {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+  text-decoration: none; color: var(--text);
+}
+.saved__meta { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- form */
+
+input:not([type="radio"]) {
+  width: 100%; min-height: 52px; padding: 12px 14px;
+  font: 500 1.05rem var(--body); color: var(--text);
+  background: #fff; border: 2px solid var(--line); border-radius: var(--r-md);
+}
+input:focus { border-color: var(--ink); outline: none; }
+input[aria-invalid="true"] { border-color: var(--clay); }
+
+.form { display: grid; gap: 4px; }
+.field { display: grid; gap: 8px; margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+.field > span, .field legend { font-weight: 650; padding: 0; margin-bottom: 8px; }
+details.field summary { font-weight: 650; color: var(--ink); cursor: pointer; padding: 6px 0; }
+details.field[open] summary { margin-bottom: 10px; }
+
+.naira-input { position: relative; }
+.naira-input > span {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  font: 700 1.2rem var(--display); color: var(--muted);
+}
+.naira-input input { padding-left: 42px; font: 700 1.3rem var(--display); letter-spacing: -0.02em; }
+
+.segmented, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.segmented label, .chips label {
+  position: relative; cursor: pointer;
+  padding: 10px 16px; border-radius: 999px;
+  border: 2px solid var(--line); background: #fff; font-weight: 600;
+}
+.segmented label { flex: 1; text-align: center; border-radius: var(--r-md); }
+.segmented label small { margin: 2px 0 0; font-weight: 500; }
+.segmented input, .chips input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.segmented label.on, .chips label.on { border-color: var(--ink); background: var(--ink); color: #fff; }
+.segmented label.on small { color: #c7cdf2; }
+.segmented label:has(:focus-visible), .chips label:has(:focus-visible) { outline: 3px solid var(--danfo); outline-offset: 2px; }
+
+.quote {
+  margin: -4px 0 22px; padding: 14px 16px;
+  border-radius: var(--r-md); background: #e8eaf5;
+  font-variant-numeric: tabular-nums;
+}
+
+.error { color: var(--clay); font-weight: 600; margin: 4px 0 14px; }
+.ok-msg { color: var(--leaf); font-weight: 600; margin: 14px 0 0; }
+.notice {
+  margin: 14px 0 0; padding: 12px 16px; border-radius: var(--r-md);
+  background: var(--leaf); color: #fff; font-weight: 600;
+}
+.empty { padding: 48px 0; text-align: center; color: var(--muted); }
+
+/* ---------------------------------------------------------------- deal */
+
+.deal__no { margin: 20px 0 0; color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.deal__title { margin-top: 4px; font-size: 1.6rem; }
+
+.track {
+  list-style: none; margin: 0 0 22px; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+}
+.track li { position: relative; display: grid; justify-items: center; text-align: center; gap: 4px; }
+.track li + li::before {
+  content: ""; position: absolute; top: 16px; right: 50%; width: 100%; height: 3px;
+  background: var(--line); z-index: 0;
+}
+.track li.done + li.done::before, .track li.done + li[aria-current]::before { background: var(--ink); }
+.track__n {
+  position: relative; z-index: 1;
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  font: 700 0.9rem var(--display);
+  background: var(--paper); color: var(--muted); border: 3px solid var(--line);
+}
+.track li.done .track__n { background: var(--ink); border-color: var(--ink); color: #fff; }
+.track li[aria-current] .track__n { border-color: var(--ink); color: var(--ink); }
+.track__label { font-weight: 700; }
+.track__note { font-size: 0.82rem; color: var(--muted); line-height: 1.3; padding: 0 4px; }
+.track--ended { opacity: 0.5; }
+
+.next__text { margin: 0 0 16px; }
+.actions, .share { display: grid; gap: 10px; }
+
+.parties { margin: 30px 0 0; border-top: 1px solid var(--line); }
+.parties div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.parties dt { color: var(--muted); }
+.parties dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------------- motion */
+
+/* The one orchestrated moment: the lock settles in when a deal opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .deal .lock { animation: settle 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  @keyframes settle {
+    from { transform: translateY(10px) scale(0.97); opacity: 0; }
+  }
+}
+
+@media (min-width: 520px) {
+  .shell { margin-top: 24px; margin-bottom: 24px; min-height: calc(100dvh - 48px); border-radius: 28px; padding: 0 28px 48px; }
+  .testnet { margin: 0 -28px 8px; padding: 6px 28px; }
+  h1 { font-size: 2.4rem; }
+}
+.naira-input input::placeholder, input::placeholder { color: #9ea2bb; font-weight: 500; }
